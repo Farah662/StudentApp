@@ -1,0 +1,102 @@
+﻿@model IEnumerable<StudentApp.Models.Student>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Students</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f0f8ff;
+            margin: 20px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        a {
+            text-decoration: none;
+            color: blue;
+            margin: 0 5px;
+        }
+
+            a:hover {
+                color: red;
+            }
+
+        p a {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .message {
+            color: green;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>All Students</h2>
+
+    @if (ViewBag.Message != null)
+    {
+        <p class="message">@ViewBag.Message</p>
+    }
+
+    <p>
+        <a asp-action="Create"> Add New Student</a>
+    </p>
+
+    <table>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>@item.Age</td>
+                <td>@item.Email</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id" onclick="return confirmDelete();">Delete</a>
+                </td>
+            </tr>
+        }
+    </table>
+
+    <script>
+        function confirmDelete() {
+            return confirm("Are you sure you want to delete this student?");
+        }
+    </script>
+</body>
+</html>
+
+

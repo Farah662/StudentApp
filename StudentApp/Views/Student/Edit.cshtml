@@ -1,0 +1,89 @@
+﻿@model StudentApp.Models.Student
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f0f8ff;
+            margin: 20px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input {
+            padding: 5px;
+            width: 300px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 5px 10px;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h2>Edit Student</h2>
+
+    <form asp-action="Edit" method="post" onsubmit="return validateForm()">
+        <input type="hidden" asp-for="Id" />
+
+        <label>Name</label>
+        <input asp-for="Name" id="Name" />
+        <span class="error" id="nameError"></span>
+
+        <label>Age</label>
+        <input asp-for="Age" type="number" id="Age" />
+        <span class="error" id="ageError"></span>
+
+        <label>Email</label>
+        <input asp-for="Email" type="email" id="Email" />
+        <span class="error" id="emailError"></span>
+
+        <br />
+        <button type="submit">Update Student</button>
+        <a asp-action="Index">Cancel</a>
+    </form>
+
+    <script>
+        function validateForm() {
+            var valid = true;
+            document.getElementById("nameError").innerText = "";
+            document.getElementById("ageError").innerText = "";
+            document.getElementById("emailError").innerText = "";
+
+            var name = document.getElementById("Name").value.trim();
+            var age = document.getElementById("Age").value;
+            var email = document.getElementById("Email").value.trim();
+
+            if(name === "") {
+                document.getElementById("nameError").innerText = "Name is required";
+                valid = false;
+            }
+            if(age === "" || age <= 0) {
+                document.getElementById("ageError").innerText = "Age must be greater than 0";
+                valid = false;
+            }
+            if(email === "") {
+                document.getElementById("emailError").innerText = "Email is required";
+                valid = false;
+            }
+
+            return valid;
+        }
+    </script>
+</body>
+</html>
